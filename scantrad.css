@@ -127,3 +127,30 @@
 .st-ln { white-space: pre-wrap; word-break: break-word; line-height: 1.6; padding: 1px 0; color: var(--z300); min-height: 1.6em; }
 .st-ln-err { color: var(--z400); }
 .st-ln-rouge { color: #f87171; }
+
+/* Vérification : pages collées à la suite + texte du chapitre */
+.st-vm-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 12px; margin-bottom: 12px; }
+.st-vm-bar select { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; color: var(--text); font: inherit; font-size: 13px; }
+.st-vm-bar .btn { padding: 5px 12px; font-size: 13px; }
+.st-vm-info { flex: 1; color: var(--z400); font-size: 12px; min-width: 0; text-align: right; }
+.st-vm { --vm-a: 36%; display: grid; grid-template-columns: var(--vm-a) 10px 1fr; height: calc(100vh - 200px); min-height: 420px; }
+.st-vm.inv { grid-template-columns: 1fr 10px var(--vm-a); }
+.st-vm.inv .st-vm-img { order: 3; } .st-vm.inv .st-vm-sep { order: 2; } .st-vm.inv .st-vm-txt { order: 1; }
+.st-vm.drag { user-select: none; cursor: col-resize; }
+.st-vm-img, .st-vm-txt { overflow-y: auto; min-width: 0; }
+.st-vm-img { background: #000; line-height: 0; overflow-x: hidden; }
+.st-vm-img img { display: block; width: 100%; height: auto; margin: 0; border: 0; }
+.st-vm-img.over, .st-vm-txt.over { border-color: var(--accent); }
+.st-vm-sep { cursor: col-resize; position: relative; }
+.st-vm-sep::after { content: ""; position: absolute; top: 50%; left: 3px; width: 4px; height: 48px; margin-top: -24px; border-radius: 999px; background: #3f3f46; transition: background .15s; }
+.st-vm-sep:hover::after, .st-vm.drag .st-vm-sep::after { background: var(--accent); }
+.st-vm-vide { display: grid; place-content: center; gap: 6px; height: 100%; padding: 24px; text-align: center; color: var(--z400); line-height: 1.5; }
+.st-vm-vide b { color: var(--text); font-weight: 600; }
+.st-vm-doc { max-width: 720px; margin: 0 auto; padding: 48px 56px 80px; font-family: Arial, Helvetica, sans-serif; font-size: 11pt; line-height: 1.5; color: var(--z300); }
+.st-vm-doc p { margin: 0; min-height: 1.5em; white-space: pre-wrap; word-break: break-word; }
+.st-vm-doc .st-vm-ph { color: var(--z600); font-family: inherit; }
+@media (max-width: 1023px) {
+  .st-vm, .st-vm.inv { grid-template-columns: 1fr 1fr; height: calc(100vh - 160px); }
+  .st-vm-sep { display: none; }
+  .st-vm-doc { padding: 20px 16px; }
+}
