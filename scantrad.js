@@ -12,7 +12,8 @@ const ST_EFFORT = "medium";           // low | medium | high | xhigh | max
 const ST_BAND_H = 2500, ST_MAX_DIM = 7800, ST_MAX_IMG = 20;   // pages webtoon découpées en bandes lisibles
 const ST_CATS = ["Personnage", "Constellation", "Roi Démon", "Fable", "Vocabulaire", "Technique", "Lieu", "Faction", "Objet", "Autre"];
 function stCats() { const s = new Set(ST_CATS); ((st.data && st.data.termes) || []).forEach(t => t.cat && s.add(t.cat)); return Array.from(s); }
-const ST_VUES = { traduire: ["Traduire", "lang"], chapitres: ["Chapitres", "list"], check: ["Check", "pen"], glossaire: ["Glossaire", "open"], novel: ["Novel", "book"] };
+const ST_VUES = { traduire: ["Traduire", "lang"], chapitres: ["Chapitres", "list"], check: ["Check", "pen"], glossaire: ["Glossaire", "open"], novel: ["Novel", "book"], verification: ["Vérification", "verif"] };
+ICONS.verif = '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>';
 const ST_LANGUES = ["anglais", "coréen", "japonais", "chinois"];
 
 let st = { slug: "", vue: "", serie: null, data: null, sha: null, chargement: null, err: "" };
@@ -192,7 +193,7 @@ function stRendre() {
   if (st.err) { const p = h("div", "panel pad st-stack"); p.append(h("p", "st-msg err", st.err)); const b = h("button", "btn ghost", "Réessayer"); b.type = "button"; b.onclick = () => { stRendre(); stCharger(st.slug); }; p.append(b); box.append(p); return; }
   if (!st.data) { box.append(h("p", "empty", "Chargement de la série...")); return; }
   if (st.vue === "traduire") stSourceToggle(box);
-  ({ traduire: st.data.config.source === "texte" ? stTraduireTexte : stTraduire, chapitres: stChapitres, check: stCheck, glossaire: stGlossaire, novel: stNovel })[st.vue](box);
+  ({ traduire: st.data.config.source === "texte" ? stTraduireTexte : stTraduire, chapitres: stChapitres, check: stCheck, glossaire: stGlossaire, novel: stNovel, verification: stVerification })[st.vue](box);
 }
 function stConnexion() {
   const f = h("form", "panel pad st-f st-stack"); f.style.maxWidth = "520px"; f.autocomplete = "off";
@@ -1194,4 +1195,106 @@ async function stDeposerCheck(fichiers) {
     K.msg = [trad !== null ? "Chapitre à vérifier chargé" : "", raw !== null ? "version anglaise chargée" : ""].filter(Boolean).join(", ") + ".";
   } catch (e) { K.msg = e.message; K.etat = "erreur"; }
   stRendre();
+}
+
+/* ---------- Vérification : les pages du chapitre collées à la suite, la traduction à côté ----------
+   Le texte vient de la base (chapitres/<n>.json) ou d'un .docx/.txt glissé.
+   Les pages viennent d'images ou d'un .zip glissés (rien n'est envoyé), ou du dossier
+   traductions/<série>/pages/<n>/ du dépôt s'il existe. */
+let stVm = { slug: "", num: "", texte: "", tEtat: "", pages: [], pEtat: "", msg: "", source: "" };
+function stVmVider(V) { V.pages.forEach(p => { if (p.local) URL.revokeObjectURL(p.url); }); V.pages = []; }
+function stVmMaj() { if (st.vue === "verification" && $("scantrad").classList.contains("on")) { const y = stVmScroll(); stRendre(); stVmScroll(y); } }
+function stVmScroll(y) { const a = document.querySelector(".st-vm-img"), b = document.querySelector(".st-vm-txt"); if (y) { if (a) a.scrollTop = y[0]; if (b) b.scrollTop = y[1]; return; } return [a ? a.scrollTop : 0, b ? b.scrollTop : 0]; }
+async function stVmOuvrir(n) {
+  const V = stVm, slug = st.slug; V.num = String(n); V.texte = ""; V.tEtat = "cours"; V.msg = ""; V.source = "";
+  const avaitLocal = V.pDrop !== undefined && (V.pDrop === "" || V.pDrop === String(n)) && V.pages.length;
+  if (avaitLocal) V.pDrop = String(n);
+  if (!avaitLocal) { stVmVider(V); V.pDrop = undefined; V.pEtat = "cours"; }
+  stRendre();
+  const tx = (async () => {
+    try { const r = await stLire("traductions/" + slug + "/chapitres/" + n + ".json"); V.texte = r ? r.json.texte || "" : ""; V.source = "base"; V.tEtat = V.texte ? "pret" : "vide"; }
+    catch (e) { V.tEtat = "erreur"; V.msg = e.message; }
+  })();
+  const im = (async () => {
+    if (avaitLocal) return;
+    try {
+      const c = stCtx(), lst = await stGh("traductions/" + slug + "/pages/" + n);
+      const coll = new Intl.Collator("fr", { numeric: true, sensitivity: "base" });
+      const fic = Array.isArray(lst) ? lst.filter(f => f.type === "file" && /\.(jpe?g|png|webp|gif)$/i.test(f.name)).sort((a, b) => coll.compare(a.name, b.name)) : [];
+      V.pages = fic.map(f => ({ name: f.name, url: "", path: f.path }));
+      V.pEtat = V.pages.length ? "pret" : "vide";
+      await Promise.all(V.pages.map(async (p) => {
+        const res = await fetch("https://api.github.com/repos/" + c.repo + "/contents/" + p.path.split("/").map(encodeURIComponent).join("/"), { headers: { Authorization: "Bearer " + c.token, Accept: "application/vnd.github.raw+json" } });
+        if (res.ok) { p.url = URL.createObjectURL(await res.blob()); p.local = true; }
+      }));
+    } catch (e) { V.pEtat = "vide"; }
+  })();
+  await Promise.all([tx, im]);
+  if (st.slug === slug && V.num === String(n)) stVmMaj();
+}
+async function stVmDeposer(files) {
+  const V = stVm, fs = Array.from(files), txt = fs.filter(f => /\.(docx|txt)$/i.test(f.name)), imgs = fs.filter(f => !/\.(docx|txt)$/i.test(f.name));
+  V.msg = "";
+  try {
+    if (imgs.length) {
+      V.pEtat = "cours"; stRendre();
+      const p = await stPages(imgs);
+      stVmVider(V); V.pages = p.map(x => ({ name: x.name, url: URL.createObjectURL(x.blob), local: true })); V.pEtat = V.pages.length ? "pret" : "vide"; V.pDrop = V.num;
+      if (!V.pages.length) V.msg = "Aucune image trouvée.";
+    }
+    if (txt.length) {
+      const f = txt[0]; V.texte = /\.docx$/i.test(f.name) ? await stLireDocx(f) : (await f.text()).replace(/^﻿/, "");
+      V.tEtat = V.texte ? "pret" : "vide"; V.source = f.name;
+      const m = f.name.match(/\d+(?:\.\d+)?/); if (m && !V.num) V.num = m[0];
+    }
+  } catch (e) { V.msg = e.message || String(e); if (V.pEtat === "cours") V.pEtat = "vide"; }
+  stRendre();
+}
+function stVerification(box) {
+  if (stVm.slug !== st.slug) { stVmVider(stVm); stVm = { slug: st.slug, num: "", texte: "", tEtat: "", pages: [], pEtat: "", msg: "", source: "" }; }
+  const V = stVm, p = stPref(), nums = st.data.chapitres.map(c => +c.num).sort((a, b) => a - b);
+  const inv = !!p.vmInv, ratio = Math.min(75, Math.max(20, +p.vmRatio || 36));
+
+  /* barre : chapitre, précédent/suivant, inverser, glisser */
+  const bar = h("div", "panel st-vm-bar");
+  const sel = h("select"); sel.setAttribute("aria-label", "Chapitre à vérifier");
+  const o0 = h("option", "", nums.length ? "Chapitre (" + nums.length + ")..." : "Aucun chapitre dans la base"); o0.value = ""; sel.append(o0);
+  nums.slice().reverse().forEach(n => { const o = h("option", "", "Chapitre " + n); o.value = n; sel.append(o); });
+  if (V.num && !nums.includes(+V.num)) { const o = h("option", "", "Chapitre " + V.num + " (fichier)"); o.value = V.num; sel.append(o); }
+  sel.value = V.num; sel.onchange = () => { if (sel.value !== "") stVmOuvrir(sel.value); };
+  const i = nums.indexOf(+V.num);
+  const pr = h("button", "btn ghost", "Précédent"); pr.type = "button"; pr.disabled = i < 1; pr.onclick = () => stVmOuvrir(nums[i - 1]);
+  const nx = h("button", "btn ghost", "Suivant"); nx.type = "button"; nx.disabled = i < 0 || i >= nums.length - 1; nx.onclick = () => stVmOuvrir(nums[i + 1]);
+  const sw = h("button", "btn ghost", "Inverser"); sw.type = "button"; sw.title = "Mettre le texte de l'autre côté"; sw.onclick = () => { stSetPref("vmInv", !inv); stRendre(); };
+  const fi = h("input"); fi.type = "file"; fi.multiple = true; fi.accept = "image/*,.zip,.docx,.txt"; fi.hidden = true;
+  fi.onchange = () => { if (fi.files.length) stVmDeposer(fi.files); fi.value = ""; };
+  const add = h("button", "btn", "Ajouter des pages ou un .docx"); add.type = "button"; add.onclick = () => fi.click();
+  const info = h("span", "st-vm-info", [V.pages.length ? plural(V.pages.length, "page", "pages") : "", V.source && V.source !== "base" ? V.source : ""].filter(Boolean).join(" · "));
+  bar.append(sel, pr, nx, sw, info, add, fi);
+  box.append(bar);
+  if (V.msg) box.append(h("p", "st-msg err", V.msg));
+
+  /* les deux colonnes */
+  const vm = h("div", "st-vm" + (inv ? " inv" : "")); vm.style.setProperty("--vm-a", ratio + "%");
+  const colI = h("div", "panel st-vm-img"), colT = h("div", "panel st-vm-txt"), sep = h("div", "st-vm-sep");
+  sep.setAttribute("role", "separator"); sep.setAttribute("aria-orientation", "vertical"); sep.title = "Glisser pour changer les proportions";
+  if (V.pages.length) V.pages.forEach(pg => { const im = h("img"); im.alt = pg.name; im.loading = "lazy"; im.decoding = "async"; if (pg.url) im.src = pg.url; colI.append(im); });
+  else colI.append(stEl("div", "st-vm-vide", V.pEtat === "cours" ? "Chargement des pages..." : "<b>Glisse les pages du chapitre ici</b><span>Images ou .zip, dans l'ordre des noms de fichiers. Elles restent dans ce navigateur.</span>"));
+  const feuille = h("div", "st-vm-doc");
+  if (V.tEtat === "pret") V.texte.replace(/\r/g, "").split("\n").forEach(l => feuille.append(h("p", "", l)));
+  else feuille.append(h("p", "st-vm-ph", V.tEtat === "cours" ? "Chargement du texte..." : V.tEtat === "vide" ? "Ce chapitre n'a pas de texte dans la base. Glisse son .docx ici." : V.tEtat === "erreur" ? V.msg : "Choisis un chapitre, ou glisse son .docx ici."));
+  colT.append(feuille);
+  vm.append(colI, sep, colT); box.append(vm);
+
+  [colI, colT].forEach(z => {
+    ["dragenter", "dragover"].forEach(ev => z.addEventListener(ev, e => { e.preventDefault(); z.classList.add("over"); }));
+    ["dragleave", "drop"].forEach(ev => z.addEventListener(ev, e => { e.preventDefault(); z.classList.remove("over"); }));
+    z.addEventListener("drop", e => { if (e.dataTransfer.files.length) stVmDeposer(e.dataTransfer.files); });
+  });
+  sep.onpointerdown = (e) => {
+    e.preventDefault(); sep.setPointerCapture(e.pointerId); vm.classList.add("drag");
+    const r = vm.getBoundingClientRect(); let v = ratio;
+    sep.onpointermove = (m) => { const x = (m.clientX - r.left) / r.width * 100; v = Math.min(75, Math.max(20, inv ? 100 - x : x)); vm.style.setProperty("--vm-a", v + "%"); };
+    sep.onpointerup = () => { sep.onpointermove = sep.onpointerup = null; vm.classList.remove("drag"); stSetPref("vmRatio", Math.round(v)); };
+  };
 }
