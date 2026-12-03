@@ -6143,6 +6143,17 @@ window.HUB = {
           "Mardi",
           "Vendredi"
         ]
+      },
+      {
+        "title": "The Heavenly Demon Can't Live a Normal Life",
+        "platform": "Naver Webtoon",
+        "heure": "23h01",
+        "detail": "Avances payantes annoncées",
+        "cover": "covers/the-heavenly-demon-cant-live-a-normal-life.webp",
+        "ref": "the-heavenly-demon-cant-live-a-normal-life",
+        "jours": [
+          "Lundi"
+        ]
       }
     ],
     "note": "Les heures affichées sont en heure de Paris (elles suivent l'heure d'été et d'hiver). Le bot, lui, est réglé sur l'heure de Corée : 22h01 pour Kakao Page, 23h01 pour Naver, 13h01 heure de Paris pour Toptoon. Les jours de sortie sont ceux de Corée ; avec le décalage, ils tombent le même jour à Paris."
