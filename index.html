@@ -294,6 +294,10 @@ details.autres { margin-top: 12px; } details.autres summary { cursor: pointer; c
 .nt-meta { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; flex: none; } .nt-h { font-weight: 600; font-size: 14px; }
 @media (max-width: 480px) { .nt-grid-g { grid-template-columns: minmax(0, 1fr); } }
 #notificateur [hidden] { display: none !important; }
+/* Trait de couleur de la plateforme à gauche de la carte, comme les embeds Discord du bot */
+.nt-row { border-left: 4px solid var(--line); }
+.nt-row.t-poseidon { border-left-color: #2563eb; } .nt-row.t-ortega { border-left-color: #8b5cf6; }   /* trait = équipe : bleu Poséidon, violet Ortega */
+
 /* Semaine en colonnes : un jour par colonne, cartes empilées */
 #nt-series { display: grid; grid-template-columns: repeat(7, minmax(150px, 1fr)); gap: 12px; overflow-x: auto; padding-bottom: 4px; }
 #nt-series .nt-group { margin: 0; min-width: 0; }
@@ -1173,7 +1177,7 @@ function ntRender() {   // la partie publique : aucune information privée (ni w
     const ntCle = (s) => (s.pause ? "2" : s.heure ? "0" : "1") + (s.heure ? (s.tz === "Europe/Paris" ? String(s.heure).replace(":", "h") : ntParis(s.heure)).padStart(5, "0") : "") + "|" + String(s.title || "").toLowerCase();   // heure de Paris croissante, puis nom ; pause à la fin
     liste.sort((a, b) => ntCle(a).localeCompare(ntCle(b)));
     liste.forEach(s => {
-      const row = h("div", "panel nt-row" + (s.pause ? " nt-pause" : "")), t = h("div", "nt-t"), meta = h("div", "nt-meta");
+      const row = h("div", "panel nt-row" + (s.pause ? " nt-pause" : "") + (/ortega/i.test(s.detail || "") || /ortega/i.test(((window.HUB.SERIES || []).find(x => x.title === s.title) || {}).team || "") ? " t-ortega" : " t-poseidon")), t = h("div", "nt-t"), meta = h("div", "nt-meta");
       t.append(h("b", "", s.title), h("small", "", s.detail || ""));
       const hh = h("span", "nt-h", s.pause ? "en pause" : s.heure ? "" + ntHeureParis(s) : "vérifié régulièrement"); if (s.heure && !s.pause && s.tz !== "Europe/Paris") hh.title = s.heure + " en Corée (heure à laquelle le bot est réglé)";
       meta.append(h("span", "pill " + (/naver/i.test(s.platform) ? "s-cours" : /toptoon/i.test(s.platform) ? "s-top" : "s-fin"), s.platform), hh);
