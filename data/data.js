@@ -5994,7 +5994,7 @@ window.HUB = {
       "Chaque série est vérifiée séparément : une plateforme en panne n'empêche pas les autres.",
       "Naver : les chapitres payants en avance sont annoncés aussi.",
       "Naver : les posts de la communauté du créateur (texte et images) sont envoyés dans Discord.",
-      "Toptoon (séries Ortega) : la date de sortie n'a pas d'heure, donc le bot vérifie toutes les 10 min toute la journée, et s'arrête dès qu'un chapitre est annoncé."
+      "Toptoon (séries Ortega) : la date de sortie n'a pas d'heure, donc le bot vérifie de 13h01 à 14h01 (heure de Paris), et s'arrête dès qu'un chapitre est annoncé."
     ],
     "series": [
       {
@@ -6084,16 +6084,17 @@ window.HUB = {
       {
         "title": "Love Quest",
         "platform": "Toptoon",
-        "heure": "00h01",
-        "detail": "Vérifié toute la journée (date sans heure) · salon Ortega",
+        "heure": "13h01",
+        "detail": "Salon Ortega",
         "cover": "covers/love-quest.webp",
         "ref": "love-quest",
         "jours": [
           "Dimanche"
-        ]
+        ],
+        "tz": "Europe/Paris"
       }
     ],
-    "note": "Les heures affichées sont en heure de Paris (elles suivent l'heure d'été et d'hiver). Le bot, lui, est réglé sur l'heure de Corée : 22h01 pour Kakao Page, 23h01 pour Naver, de 00h01 à 23h01 pour Toptoon. Les jours de sortie sont ceux de Corée ; avec le décalage, ils tombent le même jour à Paris (sauf Toptoon : 00h01 en Corée, c'est la veille à 16h01 ou 17h01 à Paris)."
+    "note": "Les heures affichées sont en heure de Paris (elles suivent l'heure d'été et d'hiver). Le bot, lui, est réglé sur l'heure de Corée : 22h01 pour Kakao Page, 23h01 pour Naver, 13h01 heure de Paris pour Toptoon. Les jours de sortie sont ceux de Corée ; avec le décalage, ils tombent le même jour à Paris."
   },
   "LIENS": [
     {
