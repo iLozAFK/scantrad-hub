@@ -294,6 +294,17 @@ details.autres { margin-top: 12px; } details.autres summary { cursor: pointer; c
 .nt-meta { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; flex: none; } .nt-h { font-weight: 600; font-size: 14px; }
 @media (max-width: 480px) { .nt-grid-g { grid-template-columns: minmax(0, 1fr); } }
 #notificateur [hidden] { display: none !important; }
+/* Semaine en colonnes : un jour par colonne, cartes empilées */
+#nt-series { display: grid; grid-template-columns: repeat(7, minmax(150px, 1fr)); gap: 12px; overflow-x: auto; padding-bottom: 4px; }
+#nt-series .nt-group { margin: 0; min-width: 0; }
+#nt-series .nt-day { padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+#nt-series .nt-grid-g { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+#nt-series .nt-row { flex-wrap: wrap; gap: 10px; padding: 10px 12px; }
+#nt-series .nt-row .nt-t { flex: 1 1 0; }
+#nt-series .nt-row .nt-meta { flex: 1 1 100%; flex-direction: row; justify-content: center; gap: 8px; align-items: center; }
+#nt-series .nt-vide { color: var(--z600); font-size: 13px; margin: 0; }
+@media (max-width: 900px) { #nt-series { grid-template-columns: minmax(0, 1fr); } }
+
 .nt-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 .nt-form { display: grid; gap: 10px; margin-bottom: 16px; }
 .nt-form label { font-size: 13px; font-weight: 500; }
@@ -1156,7 +1167,7 @@ function ntRender() {   // la partie publique : aucune information privée (ni w
     (js.length ? js : [""]).forEach(j => groupes.get(j).push(s));   // une série qui sort 2 jours apparaît dans les 2
   });
   groupes.forEach((liste, jour) => {
-    if (!liste.length) return;
+    if (!liste.length && !jour) return;   // les 7 jours restent affichés, même vides
     const g = h("div", "nt-group"), titre = h("h3", "nt-day", jour || "Jour de sortie à confirmer"), grille = h("div", "nt-grid-g");
     titre.append(h("small", "", plural(liste.length, "série", "séries")));
     liste.forEach(s => {
