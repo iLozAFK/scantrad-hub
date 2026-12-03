@@ -5998,17 +5998,6 @@ window.HUB = {
     ],
     "series": [
       {
-        "title": "Sand Mage of the Burnt Desert",
-        "platform": "KakaoPage",
-        "heure": "22h01",
-        "detail": "",
-        "cover": "covers/sand-mage-of-the-burnt-desert.webp",
-        "jours": [
-          "Samedi"
-        ],
-        "pause": true
-      },
-      {
         "title": "Only I Have an EX-Grade Summon",
         "platform": "KakaoPage",
         "heure": "22h01",
