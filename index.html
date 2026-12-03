@@ -1178,7 +1178,7 @@ function ntRender() {   // la partie publique : aucune information privée (ni w
     liste.sort((a, b) => ntCle(a).localeCompare(ntCle(b)));
     liste.forEach(s => {
       const row = h("div", "panel nt-row" + (s.pause ? " nt-pause" : "") + (/ortega/i.test(s.detail || "") || /ortega/i.test(((window.HUB.SERIES || []).find(x => x.title === s.title) || {}).team || "") ? " t-ortega" : " t-poseidon")), t = h("div", "nt-t"), meta = h("div", "nt-meta");
-      t.append(h("b", "", s.title), h("small", "", s.detail || ""));
+      t.append(h("b", "", s.title));   // pas de texte secondaire : le trait de couleur donne l'équipe
       const hh = h("span", "nt-h", s.pause ? "en pause" : s.heure ? "" + ntHeureParis(s) : "vérifié régulièrement"); if (s.heure && !s.pause && s.tz !== "Europe/Paris") hh.title = s.heure + " en Corée (heure à laquelle le bot est réglé)";
       meta.append(h("span", "pill " + (/naver/i.test(s.platform) ? "s-cours" : /toptoon/i.test(s.platform) ? "s-top" : "s-fin"), s.platform), hh);
       row.append(cover({ cover: s.cover, title: s.title }), t, meta);
