@@ -86,6 +86,7 @@ th.r, td.r { text-align: right; }
 .s-cours { background: rgba(74,222,128,.1); color: #4ade80; }
 .s-pause { background: rgba(251,191,36,.1); color: #fbbf24; }
 .s-fin { background: rgba(232,185,35,.12); color: var(--accent-t); }
+.s-top { background: rgba(248,113,113,.12); color: #f87171; }
 .s-venir { background: rgba(161,161,170,.12); color: var(--z400); }
 .roles { display: inline-flex; gap: 6px; }
 .role { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 6px; }
@@ -1127,7 +1128,9 @@ function rendreFiche(s) {
 
 /* ---------- Notificateur Kakao, Naver et Toptoon : liste publique + gestion (réservée à ton jeton GitHub) ---------- */
 const NT_LABEL = { naver: "Naver Webtoon", kakaowebtoon: "Kakao Webtoon", kakaopage: "KakaoPage", toptoon: "Toptoon", lezhin: "Lezhin" };
-const NT_HEURE = { naver: "23:01", kakaowebtoon: "22:01", kakaopage: "22:01", toptoon: "00:01" };   // Toptoon : date sans heure, le bot vérifie de 00h01 à 23h01 (Corée)
+const NT_HEURE = { naver: "23:01", kakaowebtoon: "22:01", kakaopage: "22:01", toptoon: "13:01" };   // heure de Corée, sauf Toptoon : 13h01 heure de Paris (date sans heure)
+const NT_TZ = { toptoon: "Europe/Paris" };   // fuseau de l'heure ci-dessus quand ce n'est pas la Corée
+const ntHeureParis = (s) => s.tz === "Europe/Paris" ? String(s.heure).replace(":", "h") : ntParis(s.heure);
 // Salon Discord : nom du secret Cloudflare qui contient le webhook ("" = salon par défaut, Poséidon). Jamais l'URL elle-même.
 const NT_SALONS = { "": "Poséidon · nouveaux-chapitres", DISCORD_WEBHOOK_ORTEGA: "Ortega · nouveaux-chapitres" };
 const ntSalonDe = (s) => /ortega/i.test((s && s.team) || "") ? "DISCORD_WEBHOOK_ORTEGA" : "";   // heure de Corée (c'est elle qui règle le bot), comme les séries déjà branchées
@@ -1159,8 +1162,8 @@ function ntRender() {   // la partie publique : aucune information privée (ni w
     liste.forEach(s => {
       const row = h("div", "panel nt-row" + (s.pause ? " nt-pause" : "")), t = h("div", "nt-t"), meta = h("div", "nt-meta");
       t.append(h("b", "", s.title), h("small", "", s.detail || ""));
-      const hh = h("span", "nt-h", s.pause ? "en pause" : s.heure ? "chaque jour dès " + ntParis(s.heure) : "vérifié régulièrement"); if (s.heure && !s.pause) hh.title = s.heure + " en Corée (heure à laquelle le bot est réglé)";
-      meta.append(h("span", "pill " + (/naver/i.test(s.platform) ? "s-cours" : "s-fin"), s.platform), hh);
+      const hh = h("span", "nt-h", s.pause ? "en pause" : s.heure ? "chaque jour dès " + ntHeureParis(s) : "vérifié régulièrement"); if (s.heure && !s.pause && s.tz !== "Europe/Paris") hh.title = s.heure + " en Corée (heure à laquelle le bot est réglé)";
+      meta.append(h("span", "pill " + (/naver/i.test(s.platform) ? "s-cours" : /toptoon/i.test(s.platform) ? "s-top" : "s-fin"), s.platform), hh);
       row.append(cover({ cover: s.cover, title: s.title }), t, meta);
       grille.append(row);
     });
@@ -1312,11 +1315,11 @@ async function ntAdd() {
       if (platform === "kakaowebtoon") Object.assign(entry, { notices: true, noticeSchedule: [{ day: "*", time: "19:00", tz: "Asia/Seoul" }] });
       if (parsed) { entry.seriesId = parsed.seriesId; entry.url = platform === "naver" ? "https://comic.naver.com/webtoon/list?titleId=" + parsed.seriesId : platform === "kakaowebtoon" ? "https://webtoon.kakao.com/content/-/" + parsed.seriesId : platform === "toptoon" ? "https://toptoon.com/comic/ep_list/" + parsed.seriesId : "https://page.kakao.com/content/" + parsed.seriesId; }
       if (platform === "naver" && ko) entry.nomKo = ko;
-      Object.assign(entry, { schedule: [{ day: "*", time: heure, tz: "Asia/Seoul" }], windowHours: platform === "toptoon" ? 23 : 1 });   // pas de « once » : le bot revérifie toutes les 5 min (Toptoon : 10 min) pendant la fenêtre
+      Object.assign(entry, { schedule: [{ day: "*", time: heure, tz: NT_TZ[platform] || "Asia/Seoul" }], windowHours: 1 });   // pas de « once » : le bot revérifie toutes les 5 min pendant la fenêtre
       if (platform === "naver") entry.includePreview = true;
       if (salon) entry.webhook = salon;   // le NOM du secret Cloudflare, jamais l'URL du webhook
-      const detail = (platform === "kakaowebtoon" ? "Annonces de l'auteur à 19h00" : platform === "naver" ? "Avances payantes annoncées" : platform === "toptoon" ? "Vérifié toute la journée (date sans heure)" : "") + salonTxt;
-      return { kind: "series", entry, aff: { title: s.title, platform: NT_LABEL[platform], heure: heure.replace(":", "h"), detail: detail.replace(/^ · /, ""), cover: s.cover || "", ref: entry.id } };
+      const detail = (platform === "kakaowebtoon" ? "Annonces de l'auteur à 19h00" : platform === "naver" ? "Avances payantes annoncées" : "") + salonTxt;
+      return { kind: "series", entry, aff: Object.assign({ title: s.title, platform: NT_LABEL[platform], heure: heure.replace(":", "h"), detail: detail.replace(/^ · /, ""), cover: s.cover || "", ref: entry.id }, NT_TZ[platform] ? { tz: NT_TZ[platform] } : {}) };
     };
   }
   const btn = $("nt-add"); btn.disabled = true; btn.textContent = "Enregistrement..."; let b;
@@ -1342,7 +1345,7 @@ function ntList() {
   if (!rows.length) box.append(h("p", "note", "Rien n'est surveillé pour l'instant."));
   rows.forEach(({ kind, e }) => {
     const plat = kind === "community" ? "naver" : e.platform, row = h("div", "nt-lrow"), t = h("div", "nt-t");
-    const quand = kind === "community" ? "toutes les 5 à 10 min" : (e.schedule && e.schedule[0] ? (e.windowHours > 1 ? "toute la journée dès " : "") + e.schedule[0].time + " en Corée = " + ntParis(e.schedule[0].time) + " à Paris" + (e.seriesId ? "" : " · numéro trouvé automatiquement") : "");
+    const quand = kind === "community" ? "toutes les 5 à 10 min" : (e.schedule && e.schedule[0] ? (e.schedule[0].tz === "Europe/Paris" ? e.schedule[0].time.replace(":", "h") + " à Paris" : e.schedule[0].time + " en Corée = " + ntParis(e.schedule[0].time) + " à Paris") + (e.seriesId ? "" : " · numéro trouvé automatiquement") : "");
     t.append(h("b", "", e.title || e.id), h("small", "", (NT_LABEL[plat] || plat) + " · " + (kind === "community" ? "posts de la communauté" : "chapitres") + (quand ? " · " + quand : "") + " · salon " + (NT_SALONS[e.webhook || ""] || e.webhook).split(" ·")[0]));
     const pubRow = (N) => (N.series || []).filter(d => d.ref ? d.ref === e.id : (kind === "series" && d.title === e.title));
     const aff = pubRow(window.HUB.NOTIFICATEUR || {}), jours = aff[0] ? (aff[0].jours || []) : [];
