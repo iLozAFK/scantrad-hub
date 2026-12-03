@@ -6018,17 +6018,6 @@ window.HUB = {
         ]
       },
       {
-        "title": "The Genius Blacksmith's Game",
-        "platform": "KakaoPage",
-        "heure": "22h01",
-        "detail": "",
-        "cover": "covers/the-genius-blacksmiths-game.webp",
-        "jours": [
-          "Vendredi"
-        ],
-        "pause": true
-      },
-      {
         "title": "Return of the Mount Hua Sect",
         "platform": "Naver Webtoon",
         "heure": "23h01",
