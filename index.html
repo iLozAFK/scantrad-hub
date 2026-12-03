@@ -301,7 +301,7 @@ details.autres { margin-top: 12px; } details.autres summary { cursor: pointer; c
 .nt-form select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, #a1a1aa 50%), linear-gradient(135deg, #a1a1aa 50%, transparent 50%); background-position: calc(100% - 18px) 55%, calc(100% - 13px) 55%; background-size: 5px 5px; background-repeat: no-repeat; }
 .nt-form form { display: grid; gap: 10px; max-width: 520px; }
 .nt-form .note { margin: 0; }
-.nt-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; } @media (max-width: 700px) { .nt-grid { grid-template-columns: minmax(0, 1fr); } }
+.nt-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; } @media (max-width: 700px) { .nt-grid { grid-template-columns: minmax(0, 1fr); } }
 .nt-lrow { display: flex; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); } .nt-lrow:last-child { border-bottom: 0; }
 .nt-lrow .nt-t { flex: 1 1 200px; min-width: 0; } .nt-lrow .btn { flex: none; } @media (max-width: 600px) { .nt-lrow { flex-wrap: wrap; } .nt-form .nt-lrow select { width: auto; flex: 1; } } .nt-lrow .btn { padding: 4px 12px; font-size: 13px; }
 .nt-pl { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; color: var(--z400); flex: none; cursor: pointer; } .nt-form .nt-pl input { width: auto; }
@@ -437,7 +437,7 @@ details.autres { margin-top: 12px; } details.autres summary { cursor: pointer; c
 
   <section id="notificateur">
     <div class="head">
-      <div><h1>Notificateur Kakao et Naver</h1><p class="sub" id="nt-sub"></p></div>
+      <div><h1>Notificateur Kakao, Naver et Toptoon</h1><p class="sub" id="nt-sub"></p></div>
       <div class="nt-actions"><button class="btn" type="button" id="nt-open">Ajouter / gérer</button><a class="btn ghost" href="#a-outils">Retour aux outils</a></div>
     </div>
     <div class="panel pad nt-form" id="nt-admin" hidden>
@@ -452,6 +452,7 @@ details.autres { margin-top: 12px; } details.autres summary { cursor: pointer; c
         <div class="nt-grid">
           <div><label for="nt-pick">Série</label><select id="nt-pick"></select></div>
           <div><label for="nt-type">Ce que le bot surveille</label><select id="nt-type"><option value="chap">Les chapitres</option><option value="posts">Les posts de la communauté (Naver)</option></select></div>
+          <div><label for="nt-salon">Salon Discord</label><select id="nt-salon"><option value="">Poséidon · nouveaux-chapitres</option><option value="DISCORD_WEBHOOK_ORTEGA">Ortega · nouveaux-chapitres</option></select></div>
         </div>
         <p class="note" id="nt-info"></p>
         <label for="nt-link" id="nt-link-l">Lien de la série</label>
@@ -1124,9 +1125,12 @@ function rendreFiche(s) {
   if (!s.infos) box.append(E("p", "note", "Les informations détaillées de cette série n'ont pas encore été récupérées."));
 }
 
-/* ---------- Notificateur Kakao et Naver : liste publique + gestion (réservée à ton jeton GitHub) ---------- */
-const NT_LABEL = { naver: "Naver Webtoon", kakaowebtoon: "Kakao Webtoon", kakaopage: "KakaoPage" };
-const NT_HEURE = { naver: "23:01", kakaowebtoon: "22:01", kakaopage: "22:01" };   // heure de Corée (c'est elle qui règle le bot), comme les séries déjà branchées
+/* ---------- Notificateur Kakao, Naver et Toptoon : liste publique + gestion (réservée à ton jeton GitHub) ---------- */
+const NT_LABEL = { naver: "Naver Webtoon", kakaowebtoon: "Kakao Webtoon", kakaopage: "KakaoPage", toptoon: "Toptoon", lezhin: "Lezhin" };
+const NT_HEURE = { naver: "23:01", kakaowebtoon: "22:01", kakaopage: "22:01", toptoon: "00:01" };   // Toptoon : date sans heure, le bot vérifie de 00h01 à 23h01 (Corée)
+// Salon Discord : nom du secret Cloudflare qui contient le webhook ("" = salon par défaut, Poséidon). Jamais l'URL elle-même.
+const NT_SALONS = { "": "Poséidon · nouveaux-chapitres", DISCORD_WEBHOOK_ORTEGA: "Ortega · nouveaux-chapitres" };
+const ntSalonDe = (s) => /ortega/i.test((s && s.team) || "") ? "DISCORD_WEBHOOK_ORTEGA" : "";   // heure de Corée (c'est elle qui règle le bot), comme les séries déjà branchées
 // L'horaire est stocké en heure de Corée (« 22h01 ») mais affiché en heure de Paris (« 14h01 »), heure d'été et d'hiver comprises.
 function ntParis(hhmm) {
   const m = String(hhmm).match(/(\d{1,2})\s*[h:]\s*(\d{2})/); if (!m) return String(hhmm || "");
@@ -1191,6 +1195,8 @@ async function ntGh(ctx, repo, path, opts, branch) {
 function ntPlateforme(s) {   // même logique que les boutons « Kakao / Naver » des fiches
   for (const e of ((s.infos && s.infos.editeurs) || [])) {
     const x = e.toLowerCase();
+    if (x.indexOf("toptoon") >= 0) return "toptoon";
+    if (x.indexOf("lezhin") >= 0) return "lezhin";
     if (x.indexOf("naver") >= 0) return "naver";
     if (x.indexOf("daum") >= 0 || x === "kw webtoon" || (x.indexOf("kakao") >= 0 && x.indexOf("webtoon") >= 0)) return "kakaowebtoon";
     if (x.indexOf("kakao") >= 0) return "kakaopage";
@@ -1205,6 +1211,7 @@ function ntParse(link) {   // null = vide, undefined = non reconnu
   if ((m = link.match(/comic\.naver\.com\/[^\s]*[?&]titleId=(\d+)/))) return { platform: "naver", seriesId: m[1] };
   if ((m = link.match(/webtoon\.kakao\.com\/content\/(?:[^\/?#\s]+\/)?(\d+)/))) return { platform: "kakaowebtoon", seriesId: m[1] };
   if ((m = link.match(/page\.kakao\.com\/content\/(\d+)/))) return { platform: "kakaopage", seriesId: m[1] };
+  if ((m = link.match(/toptoon\.com\/comic\/ep_(?:list|view)\/([A-Za-z0-9_\-]+)/))) return { platform: "toptoon", seriesId: m[1] };
   return undefined;
 }
 function ntId(cfg, base) {
@@ -1217,7 +1224,7 @@ function ntForm() {
   const s = ntSerieChoisie(); if (!s) return;
   const type = $("nt-type").value, p = ntPlateforme(s), ko = ntKo(s), L = $("nt-link-l"), H = $("nt-link-h"), S = $("nt-search");
   $("nt-info").textContent = "Plateforme d'origine : " + (p ? NT_LABEL[p] : "non détectée") + " · Nom coréen : " + (ko || "non renseigné");
-  S.hidden = true;
+  S.hidden = true; $("nt-salon").value = ntSalonDe(s);
   if (type === "posts") {
     L.textContent = "Lien de la page communauté du créateur (obligatoire)";
     H.textContent = "Naver uniquement. Exemple : https://comic.naver.com/community/u/_p19inj";
@@ -1226,7 +1233,10 @@ function ntForm() {
     H.textContent = "Laisse vide : le bot retrouve la série sur Naver avec le nom coréen, et refuse de choisir s'il y a le moindre doute.";
   } else {
     L.textContent = "Lien de la série (obligatoire)";
-    H.textContent = p ? "Colle l'adresse de la page de la série sur " + NT_LABEL[p] + ". Le bouton ci-dessous ouvre la recherche avec le nom coréen." : "Plateforme non détectée : colle un lien Kakao Webtoon, KakaoPage ou Naver.";
+    H.textContent = p === "lezhin" ? "Lezhin n'est pas encore géré par le bot (les séries adultes demandent un compte). Si la série existe aussi ailleurs, colle ce lien-là."
+      : p === "toptoon" ? "Colle l'adresse de la liste des épisodes sur Toptoon, du type https://toptoon.com/comic/ep_list/Love_Quest. Le bouton ci-dessous cherche la série avec le nom coréen."
+      : p ? "Colle l'adresse de la page de la série sur " + NT_LABEL[p] + ". Le bouton ci-dessous ouvre la recherche avec le nom coréen." : "Plateforme non détectée : colle un lien Kakao Webtoon, KakaoPage, Naver ou Toptoon.";
+    if (ko && p === "toptoon") { S.hidden = false; S.textContent = "Chercher sur Toptoon"; S.href = "https://www.google.com/search?q=" + encodeURIComponent("site:toptoon.com/comic/ep_list " + ko); }
     if (ko && (p === "kakaowebtoon" || p === "kakaopage")) {
       S.hidden = false; S.textContent = "Chercher sur " + NT_LABEL[p];
       S.href = (p === "kakaowebtoon" ? "https://webtoon.kakao.com/search?keyword=" : "https://page.kakao.com/search/result?keyword=") + encodeURIComponent(ko);
@@ -1278,30 +1288,35 @@ async function ntAdd() {
   $("nt-err").hidden = true; ntMsg("");
   const s = ntSerieChoisie(); if (!s) return err("Choisis une série.");
   const type = $("nt-type").value, p0 = ntPlateforme(s), ko = ntKo(s), parsed = ntParse($("nt-link").value);
-  if (parsed === undefined) return err("Lien non reconnu. Attendu : une page de série Kakao Webtoon, KakaoPage ou Naver Webtoon, ou une page communauté Naver.");
+  if (parsed === undefined) return err("Lien non reconnu. Attendu : une page de série Kakao Webtoon, KakaoPage, Naver Webtoon ou Toptoon (toptoon.com/comic/ep_list/...), ou une page communauté Naver.");
+  const salon = $("nt-salon").value, salonTxt = salon ? " · salon " + NT_SALONS[salon].split(" ·")[0] : "";
   let build;   // (cfg) => { kind, entry, aff }
   if (type === "posts") {
     if (!parsed || !parsed.posts) return err("Colle le lien de la page communauté du créateur (comic.naver.com/community/u/...).");
     build = (cfg) => {
       if (cfg.community.some(x => x.pageId === parsed.pageId)) throw new Error("Cette page communauté est déjà surveillée.");
       const entry = { id: ntId(cfg, slugS(s.title) + "-posts"), pageId: parsed.pageId, pageUrlName: parsed.pageUrlName, title: s.title };
-      return { kind: "community", entry, aff: { title: s.title, platform: NT_LABEL.naver, heure: "", detail: "Posts de la communauté du créateur", cover: s.cover || "", ref: entry.id } };
+      if (salon) entry.webhook = salon;
+      return { kind: "community", entry, aff: { title: s.title, platform: NT_LABEL.naver, heure: "", detail: "Posts de la communauté du créateur" + salonTxt, cover: s.cover || "", ref: entry.id } };
     };
   } else {
     if (parsed && parsed.posts) return err("C'est un lien de page communauté : choisis « Les posts de la communauté » à la place.");
     const platform = parsed ? parsed.platform : p0;
     if (!parsed && !(p0 === "naver" && ko)) return err("Colle le lien de la série : il n'y a pas moyen de le retrouver automatiquement pour cette plateforme.");
     if (!platform) return err("Plateforme non détectée : colle le lien de la série.");
+    if (platform === "lezhin") return err("Lezhin n'est pas encore géré par le bot.");
     build = (cfg) => {
       const deja = ntDeja(cfg, platform, s, parsed, ko);
       if (deja) throw new Error("Cette série est déjà surveillée sur " + NT_LABEL[platform] + (deja.title !== s.title ? " (sous le nom « " + deja.title + " »)" : "") + ".");
       const heure = NT_HEURE[platform], entry = { id: ntId(cfg, slugS(s.title)), title: s.title, platform };
       if (platform === "kakaowebtoon") Object.assign(entry, { notices: true, noticeSchedule: [{ day: "*", time: "19:00", tz: "Asia/Seoul" }] });
-      if (parsed) { entry.seriesId = parsed.seriesId; entry.url = platform === "naver" ? "https://comic.naver.com/webtoon/list?titleId=" + parsed.seriesId : platform === "kakaowebtoon" ? "https://webtoon.kakao.com/content/-/" + parsed.seriesId : "https://page.kakao.com/content/" + parsed.seriesId; }
+      if (parsed) { entry.seriesId = parsed.seriesId; entry.url = platform === "naver" ? "https://comic.naver.com/webtoon/list?titleId=" + parsed.seriesId : platform === "kakaowebtoon" ? "https://webtoon.kakao.com/content/-/" + parsed.seriesId : platform === "toptoon" ? "https://toptoon.com/comic/ep_list/" + parsed.seriesId : "https://page.kakao.com/content/" + parsed.seriesId; }
       if (platform === "naver" && ko) entry.nomKo = ko;
-      Object.assign(entry, { schedule: [{ day: "*", time: heure, tz: "Asia/Seoul" }], windowHours: 1 });   // pas de « once » : le bot revérifie toutes les 5 min pendant la fenêtre
+      Object.assign(entry, { schedule: [{ day: "*", time: heure, tz: "Asia/Seoul" }], windowHours: platform === "toptoon" ? 23 : 1 });   // pas de « once » : le bot revérifie toutes les 5 min (Toptoon : 10 min) pendant la fenêtre
       if (platform === "naver") entry.includePreview = true;
-      return { kind: "series", entry, aff: { title: s.title, platform: NT_LABEL[platform], heure: heure.replace(":", "h"), detail: platform === "kakaowebtoon" ? "Annonces de l'auteur à 19h00" : platform === "naver" ? "Avances payantes annoncées" : "", cover: s.cover || "", ref: entry.id } };
+      if (salon) entry.webhook = salon;   // le NOM du secret Cloudflare, jamais l'URL du webhook
+      const detail = (platform === "kakaowebtoon" ? "Annonces de l'auteur à 19h00" : platform === "naver" ? "Avances payantes annoncées" : platform === "toptoon" ? "Vérifié toute la journée (date sans heure)" : "") + salonTxt;
+      return { kind: "series", entry, aff: { title: s.title, platform: NT_LABEL[platform], heure: heure.replace(":", "h"), detail: detail.replace(/^ · /, ""), cover: s.cover || "", ref: entry.id } };
     };
   }
   const btn = $("nt-add"); btn.disabled = true; btn.textContent = "Enregistrement..."; let b;
@@ -1327,8 +1342,8 @@ function ntList() {
   if (!rows.length) box.append(h("p", "note", "Rien n'est surveillé pour l'instant."));
   rows.forEach(({ kind, e }) => {
     const plat = kind === "community" ? "naver" : e.platform, row = h("div", "nt-lrow"), t = h("div", "nt-t");
-    const quand = kind === "community" ? "toutes les 5 à 10 min" : (e.schedule && e.schedule[0] ? e.schedule[0].time + " en Corée = " + ntParis(e.schedule[0].time) + " à Paris" + (e.seriesId ? "" : " · numéro trouvé automatiquement") : "");
-    t.append(h("b", "", e.title || e.id), h("small", "", (NT_LABEL[plat] || plat) + " · " + (kind === "community" ? "posts de la communauté" : "chapitres") + (quand ? " · " + quand : "")));
+    const quand = kind === "community" ? "toutes les 5 à 10 min" : (e.schedule && e.schedule[0] ? (e.windowHours > 1 ? "toute la journée dès " : "") + e.schedule[0].time + " en Corée = " + ntParis(e.schedule[0].time) + " à Paris" + (e.seriesId ? "" : " · numéro trouvé automatiquement") : "");
+    t.append(h("b", "", e.title || e.id), h("small", "", (NT_LABEL[plat] || plat) + " · " + (kind === "community" ? "posts de la communauté" : "chapitres") + (quand ? " · " + quand : "") + " · salon " + (NT_SALONS[e.webhook || ""] || e.webhook).split(" ·")[0]));
     const pubRow = (N) => (N.series || []).filter(d => d.ref ? d.ref === e.id : (kind === "series" && d.title === e.title));
     const aff = pubRow(window.HUB.NOTIFICATEUR || {}), jours = aff[0] ? (aff[0].jours || []) : [];
     const sel = h("select"); sel.title = "Jour de sortie (affichage seulement : le bot vérifie tous les jours)";

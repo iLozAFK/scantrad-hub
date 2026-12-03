@@ -5880,8 +5880,8 @@ window.HUB = {
     },
     {
       "tag": "Discord",
-      "name": "Notificateur Kakao et Naver",
-      "text": "Prévient sur Discord dès qu'un nouveau chapitre sort sur Kakao ou Naver, avances payantes comprises.",
+      "name": "Notificateur Kakao, Naver et Toptoon",
+      "text": "Prévient sur Discord dès qu'un nouveau chapitre sort sur Kakao, Naver ou Toptoon, avances payantes comprises, dans le salon de l'équipe (Poséidon ou Ortega).",
       "url": "#notificateur",
       "label": "Voir les séries surveillées",
       "periode": "actuel"
@@ -5988,12 +5988,13 @@ window.HUB = {
     }
   ],
   "NOTIFICATEUR": {
-    "text": "Un Worker Cloudflare surveille Kakao Page et Naver Webtoon, et prévient sur Discord avec un embed dès qu'un nouveau chapitre sort.",
+    "text": "Un Worker Cloudflare surveille Kakao Page, Naver Webtoon et Toptoon, et prévient sur Discord avec un embed dès qu'un nouveau chapitre sort : les séries Poséidon dans le salon Poséidon, les séries Ortega dans le salon Ortega.",
     "points": [
       "À l'heure prévue, il vérifie chaque minute pendant 1 heure, et s'arrête dès qu'un chapitre est annoncé : l'annonce arrive dans la minute qui suit la sortie.",
       "Chaque série est vérifiée séparément : une plateforme en panne n'empêche pas les autres.",
       "Naver : les chapitres payants en avance sont annoncés aussi.",
-      "Naver : les posts de la communauté du créateur (texte et images) sont envoyés dans Discord."
+      "Naver : les posts de la communauté du créateur (texte et images) sont envoyés dans Discord.",
+      "Toptoon (séries Ortega) : la date de sortie n'a pas d'heure, donc le bot vérifie toutes les 10 min toute la journée, et s'arrête dès qu'un chapitre est annoncé."
     ],
     "series": [
       {
@@ -6079,9 +6080,20 @@ window.HUB = {
         "jours": [
           "Mardi"
         ]
+      },
+      {
+        "title": "Love Quest",
+        "platform": "Toptoon",
+        "heure": "00h01",
+        "detail": "Vérifié toute la journée (date sans heure) · salon Ortega",
+        "cover": "covers/love-quest.webp",
+        "ref": "love-quest",
+        "jours": [
+          "Lundi"
+        ]
       }
     ],
-    "note": "Les heures affichées sont en heure de Paris (elles suivent l'heure d'été et d'hiver). Le bot, lui, est réglé sur l'heure de Corée : 22h01 pour Kakao Page, 23h01 pour Naver. Les jours de sortie sont ceux de Corée ; avec le décalage, ils tombent le même jour à Paris."
+    "note": "Les heures affichées sont en heure de Paris (elles suivent l'heure d'été et d'hiver). Le bot, lui, est réglé sur l'heure de Corée : 22h01 pour Kakao Page, 23h01 pour Naver, de 00h01 à 23h01 pour Toptoon. Les jours de sortie sont ceux de Corée ; avec le décalage, ils tombent le même jour à Paris (sauf Toptoon : 00h01 en Corée, c'est la veille à 16h01 ou 17h01 à Paris)."
   },
   "LIENS": [
     {
