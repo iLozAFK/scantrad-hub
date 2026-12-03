@@ -6089,7 +6089,7 @@ window.HUB = {
         "cover": "covers/love-quest.webp",
         "ref": "love-quest",
         "jours": [
-          "Lundi"
+          "Dimanche"
         ]
       }
     ],
