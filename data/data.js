@@ -6169,7 +6169,8 @@ window.HUB = {
         "ref": "the-genius-blacksmiths-game",
         "jours": [
           "Vendredi"
-        ]
+        ],
+        "pause": true
       }
     ],
     "note": "Les heures affichées sont en heure de Paris (elles suivent l'heure d'été et d'hiver). Le bot, lui, est réglé sur l'heure de Corée : 22h01 pour Kakao Page, 23h01 pour Naver, 20h01 pour Toptoon. Les jours de sortie sont ceux de Corée ; avec le décalage, ils tombent le même jour à Paris."
