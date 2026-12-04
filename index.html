@@ -1147,7 +1147,7 @@ function rendreFiche(s) {
 
 /* ---------- Notificateur Kakao, Naver et Toptoon : liste publique + gestion (réservée à ton jeton GitHub) ---------- */
 const NT_LABEL = { naver: "Naver Webtoon", kakaowebtoon: "Kakao Webtoon", kakaopage: "KakaoPage", toptoon: "Toptoon", lezhin: "Lezhin" };
-const NT_HEURE = { naver: "23:01", kakaowebtoon: "22:01", kakaopage: "22:01", toptoon: "20:01" };   // heure de Corée (Toptoon : 20h01, soit 12h01 à Paris en hiver)
+const NT_HEURE = { naver: "23:01", kakaowebtoon: "22:01", kakaopage: "22:01", toptoon: "00:00" };   // heure de Corée ; Toptoon : créneau de 24 h vérifié toutes les 10 min (date sans heure)
 const NT_TZ = {};   // toutes les heures sont en heure de Corée
 const ntHeureParis = (s) => s.tz === "Europe/Paris" ? String(s.heure).replace(":", "h") : ntParis(s.heure);
 // Salon Discord : nom du secret Cloudflare qui contient le webhook ("" = salon par défaut, Poséidon). Jamais l'URL elle-même.
@@ -1183,7 +1183,7 @@ function ntRender() {   // la partie publique : aucune information privée (ni w
     liste.forEach(s => {
       const row = h("div", "panel nt-row" + (s.pause ? " nt-pause" : "") + (/ortega/i.test(s.detail || "") || /ortega/i.test(((window.HUB.SERIES || []).find(x => x.title === s.title) || {}).team || "") ? " t-ortega" : " t-poseidon")), t = h("div", "nt-t"), meta = h("div", "nt-meta");
       t.append(h("b", "", s.title));   // pas de texte secondaire : le trait de couleur donne l'équipe
-      const hh = h("span", "nt-h", s.pause ? "en pause" : s.heure ? "" + ntHeureParis(s) : "vérifié régulièrement"); if (s.heure && !s.pause && s.tz !== "Europe/Paris") hh.title = s.heure + " en Corée (heure à laquelle le bot est réglé)";
+      const hh = h("span", "nt-h", s.pause ? "en pause" : s.heure ? "" + ntHeureParis(s) : /toptoon/i.test(s.platform) ? "toutes les 10 min" : "vérifié régulièrement"); if (s.heure && !s.pause && s.tz !== "Europe/Paris") hh.title = s.heure + " en Corée (heure à laquelle le bot est réglé)";
       t.append(h("span", "pill nt-tag " + (/naver/i.test(s.platform) ? "s-cours" : /toptoon/i.test(s.platform) ? "s-top" : "s-fin"), s.platform)); meta.append(hh);   // tag sous le titre, heure dans l'angle
       row.append(cover({ cover: s.cover, title: s.title }), t, meta);
       grille.append(row);
@@ -1336,11 +1336,11 @@ async function ntAdd() {
       if (platform === "kakaowebtoon") Object.assign(entry, { notices: true, noticeSchedule: [{ day: "*", time: "19:00", tz: "Asia/Seoul" }] });
       if (parsed) { entry.seriesId = parsed.seriesId; entry.url = platform === "naver" ? "https://comic.naver.com/webtoon/list?titleId=" + parsed.seriesId : platform === "kakaowebtoon" ? "https://webtoon.kakao.com/content/-/" + parsed.seriesId : platform === "toptoon" ? "https://toptoon.com/comic/ep_list/" + parsed.seriesId : "https://page.kakao.com/content/" + parsed.seriesId; }
       if (platform === "naver" && ko) entry.nomKo = ko;
-      Object.assign(entry, { schedule: [{ day: "*", time: heure, tz: NT_TZ[platform] || "Asia/Seoul" }], windowHours: 1 });   // pas de « once » : le bot revérifie toutes les 5 min pendant la fenêtre
+      Object.assign(entry, { schedule: [{ day: "*", time: heure, tz: NT_TZ[platform] || "Asia/Seoul" }], windowHours: platform === "toptoon" ? 24 : 1 });   // pas de « once » : le bot revérifie toutes les 5 min pendant la fenêtre
       if (platform === "naver") entry.includePreview = true;
       if (salon) entry.webhook = salon;   // le NOM du secret Cloudflare, jamais l'URL du webhook
       const detail = (platform === "kakaowebtoon" ? "Annonces de l'auteur à 19h00" : platform === "naver" ? "Avances payantes annoncées" : "") + salonTxt;
-      return { kind: "series", entry, aff: Object.assign({ title: s.title, platform: NT_LABEL[platform], heure: heure.replace(":", "h"), detail: detail.replace(/^ · /, ""), cover: s.cover || "", ref: entry.id }, NT_TZ[platform] ? { tz: NT_TZ[platform] } : {}) };
+      return { kind: "series", entry, aff: Object.assign({ title: s.title, platform: NT_LABEL[platform], ...(platform === "toptoon" ? {} : { heure: heure.replace(":", "h") }), detail: detail.replace(/^ · /, ""), cover: s.cover || "", ref: entry.id }, NT_TZ[platform] ? { tz: NT_TZ[platform] } : {}) };
     };
   }
   const btn = $("nt-add"); btn.disabled = true; btn.textContent = "Enregistrement..."; let b;
