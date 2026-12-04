@@ -1147,7 +1147,7 @@ function rendreFiche(s) {
 
 /* ---------- Notificateur Kakao, Naver et Toptoon : liste publique + gestion (réservée à ton jeton GitHub) ---------- */
 const NT_LABEL = { naver: "Naver Webtoon", kakaowebtoon: "Kakao Webtoon", kakaopage: "KakaoPage", toptoon: "Toptoon", lezhin: "Lezhin" };
-const NT_HEURE = { naver: "23:01", kakaowebtoon: "22:01", kakaopage: "22:01", toptoon: "21:00" };   // heure de Corée (Toptoon : 21h00, soit 13h00 à Paris en hiver)
+const NT_HEURE = { naver: "23:01", kakaowebtoon: "22:01", kakaopage: "22:01", toptoon: "21:01" };   // heure de Corée (Toptoon : 21h01, soit 13h01 à Paris en hiver)
 const NT_TZ = {};   // toutes les heures sont en heure de Corée
 const ntHeureParis = (s) => s.tz === "Europe/Paris" ? String(s.heure).replace(":", "h") : ntParis(s.heure);
 // Salon Discord : nom du secret Cloudflare qui contient le webhook ("" = salon par défaut, Poséidon). Jamais l'URL elle-même.
