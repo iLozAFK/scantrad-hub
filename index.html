@@ -296,6 +296,7 @@ details.autres { margin-top: 12px; } details.autres summary { cursor: pointer; c
 #notificateur [hidden] { display: none !important; }
 /* Trait de couleur de la plateforme à gauche de la carte, comme les embeds Discord du bot */
 .nt-row { border-left: 4px solid var(--line); }
+.nt-leg { display: flex; gap: 14px; margin: -4px 0 12px; font-size: 12px; color: var(--z400); } .nt-leg span { display: inline-flex; align-items: center; gap: 6px; } .nt-leg i { width: 4px; height: 14px; border-radius: 2px; } .nt-leg i.t-poseidon { background: #2563eb; } .nt-leg i.t-ortega { background: #8b5cf6; }   /* légende des traits */
 .nt-row.t-poseidon { border-left-color: #2563eb; } .nt-row.t-ortega { border-left-color: #8b5cf6; }   /* trait = équipe : bleu Poséidon, violet Ortega */
 
 /* Semaine en colonnes : un jour par colonne, cartes empilées */
@@ -306,7 +307,7 @@ details.autres { margin-top: 12px; } details.autres summary { cursor: pointer; c
 #nt-series .nt-row { flex-wrap: wrap; gap: 10px; padding: 10px 12px; }
 #nt-series .nt-row .nt-t { flex: 1 1 0; }
 #nt-series .nt-row { position: relative; flex-wrap: nowrap; padding-bottom: 20px; }
-#nt-series .nt-row .nt-t { gap: 6px; } #nt-series .nt-row .nt-tag { align-self: flex-start; white-space: nowrap; }
+#nt-series .nt-row .nt-t { gap: 6px; } #nt-series .nt-row .nt-tag { align-self: flex-start; max-width: 100%; border-radius: 8px; line-height: 1.3; }   /* « Naver Webtoon » passe sur 2 lignes plutôt que de déborder */
 #nt-series .nt-row .nt-meta { position: absolute; right: 10px; bottom: 6px; } #nt-series .nt-row .nt-h { font-weight: 400; font-size: 12px; color: var(--z400); }   /* heure dans l'angle, en petit gris */
 #nt-series .nt-vide { color: var(--z600); font-size: 13px; margin: 0; }
 @media (max-width: 900px) { #nt-series { grid-template-columns: minmax(0, 1fr); } }
@@ -489,6 +490,7 @@ details.autres { margin-top: 12px; } details.autres summary { cursor: pointer; c
     <div class="panel pad" id="nt-how"></div>
     <h2 class="sech">Séries surveillées</h2>
     <p class="sech-sub">Rangées par jour de sortie. Heure de Paris à laquelle le bot vérifie chaque série, tous les jours.</p>
+    <p class="nt-leg"><span><i class="t-poseidon"></i>Poséidon</span><span><i class="t-ortega"></i>Ortega</span></p>
     <div id="nt-series"></div>
     <p class="note" id="nt-note"></p>
   </section>
@@ -1145,8 +1147,8 @@ function rendreFiche(s) {
 
 /* ---------- Notificateur Kakao, Naver et Toptoon : liste publique + gestion (réservée à ton jeton GitHub) ---------- */
 const NT_LABEL = { naver: "Naver Webtoon", kakaowebtoon: "Kakao Webtoon", kakaopage: "KakaoPage", toptoon: "Toptoon", lezhin: "Lezhin" };
-const NT_HEURE = { naver: "23:01", kakaowebtoon: "22:01", kakaopage: "22:01", toptoon: "13:01" };   // heure de Corée, sauf Toptoon : 13h01 heure de Paris (date sans heure)
-const NT_TZ = { toptoon: "Europe/Paris" };   // fuseau de l'heure ci-dessus quand ce n'est pas la Corée
+const NT_HEURE = { naver: "23:01", kakaowebtoon: "22:01", kakaopage: "22:01", toptoon: "21:00" };   // heure de Corée (Toptoon : 21h00, soit 13h00 à Paris en hiver)
+const NT_TZ = {};   // toutes les heures sont en heure de Corée
 const ntHeureParis = (s) => s.tz === "Europe/Paris" ? String(s.heure).replace(":", "h") : ntParis(s.heure);
 // Salon Discord : nom du secret Cloudflare qui contient le webhook ("" = salon par défaut, Poséidon). Jamais l'URL elle-même.
 const NT_SALONS = { "": "Poséidon · nouveaux-chapitres", DISCORD_WEBHOOK_ORTEGA: "Ortega · nouveaux-chapitres" };
