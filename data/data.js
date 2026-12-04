@@ -5994,7 +5994,7 @@ window.HUB = {
       "Chaque série est vérifiée séparément : une plateforme en panne n'empêche pas les autres.",
       "Naver : les chapitres payants en avance sont annoncés aussi.",
       "Naver : les posts de la communauté du créateur (texte et images) sont envoyés dans Discord.",
-      "Toptoon (séries Ortega) : la date de sortie n'a pas d'heure, donc le bot vérifie de 20h01 à 21h01 heure de Corée (12h01 à 13h01 à Paris en hiver), et s'arrête dès qu'un chapitre est annoncé."
+      "Toptoon (séries Ortega) : la date de sortie n'a pas d'heure, donc le bot vérifie toutes les 10 minutes, toute la journée, et s'arrête dès qu'un chapitre est annoncé."
     ],
     "series": [
       {
@@ -6062,7 +6062,6 @@ window.HUB = {
       {
         "title": "Love Quest",
         "platform": "Toptoon",
-        "heure": "20h01",
         "detail": "Salon Ortega",
         "cover": "covers/love-quest.webp",
         "ref": "love-quest",
@@ -6073,7 +6072,6 @@ window.HUB = {
       {
         "title": "Capitalist Harem",
         "platform": "Toptoon",
-        "heure": "20h01",
         "detail": "salon Ortega",
         "cover": "covers/capitalist-harem.webp",
         "ref": "capitalist-harem",
@@ -6084,7 +6082,6 @@ window.HUB = {
       {
         "title": "Teacher's Efforts",
         "platform": "Toptoon",
-        "heure": "20h01",
         "detail": "salon Ortega",
         "cover": "covers/teachers-efforts.webp",
         "ref": "teachers-efforts",
@@ -6095,7 +6092,6 @@ window.HUB = {
       {
         "title": "Heart-Pounding S-Matching",
         "platform": "Toptoon",
-        "heure": "20h01",
         "detail": "salon Ortega",
         "cover": "covers/heart-pounding-s-matching.webp",
         "ref": "heart-pounding-s-matching",
@@ -6106,7 +6102,6 @@ window.HUB = {
       {
         "title": "Milf Hunting In Another World",
         "platform": "Toptoon",
-        "heure": "20h01",
         "detail": "salon Ortega",
         "cover": "covers/milf-hunting-in-another-world.webp",
         "ref": "milf-hunting-in-another-world",
@@ -6117,7 +6112,6 @@ window.HUB = {
       {
         "title": "Performance (Sex) Report",
         "platform": "Toptoon",
-        "heure": "20h01",
         "detail": "salon Ortega",
         "cover": "covers/performance-sex-report.webp",
         "ref": "performance-sex-report",
@@ -6128,7 +6122,6 @@ window.HUB = {
       {
         "title": "Wireless Onahole",
         "platform": "Toptoon",
-        "heure": "20h01",
         "detail": "salon Ortega",
         "cover": "covers/wireless-onahole.webp",
         "ref": "wireless-onahole",
@@ -6173,7 +6166,7 @@ window.HUB = {
         "pause": true
       }
     ],
-    "note": "Les heures affichées sont en heure de Paris (elles suivent l'heure d'été et d'hiver). Le bot, lui, est réglé sur l'heure de Corée : 22h01 pour Kakao Page, 23h01 pour Naver, 20h01 pour Toptoon. Les jours de sortie sont ceux de Corée ; avec le décalage, ils tombent le même jour à Paris."
+    "note": "Les heures affichées sont en heure de Paris (elles suivent l'heure d'été et d'hiver). Le bot, lui, est réglé sur l'heure de Corée : 22h01 pour Kakao Page, 23h01 pour Naver, toutes les 10 min pour Toptoon. Les jours de sortie sont ceux de Corée ; avec le décalage, ils tombent le même jour à Paris."
   },
   "LIENS": [
     {
