@@ -79,9 +79,9 @@ window.HUB = {
       "teams": [
         "Poséidon Scans"
       ],
-      "dernier": "2026-11-15",
+      "dernier": "2026-12-10",
       "synopsis": "« Une fenêtre du système… ? Qu’est-ce qui se passe ici…» [Synchroniser l’histoire du point de vue de Han Siha] Je suis devenu Han Siha, un petit méchant dans le roman fantastique sombre que j’ai aimé une fois. Pourquoi ça devait être Han Siha ?! Il n’a aucun talent pour la magie et se fait tuer par les protagonistes au début de l’histoire ! Je dois survivre, quoi qu’il arrive !",
-      "chapitre": 50,
+      "chapitre": 64,
       "infos": {
         "mu": {
           "id": 50699844874,
@@ -315,9 +315,9 @@ window.HUB = {
       "teams": [
         "Poséidon Scans"
       ],
-      "dernier": "2026-11-19",
+      "dernier": "2026-12-10",
       "synopsis": "Après trois ans de coma à la suite d'un accident de la route, il se réveille dans un monde où un certain jeu est devenu réalité. Ici, systèmes et invocations sont la norme, et pour gravir la « Tour des Épreuves », il faut trouver le « Dieu Ji-nu ». Mais… Dieu Ji-nu ? C'est lui.",
-      "chapitre": 47,
+      "chapitre": 50,
       "infos": {
         "mu": {
           "id": 44727485433,
@@ -397,9 +397,9 @@ window.HUB = {
         "FlameScans",
         "Poséidon Scans"
       ],
-      "dernier": "2026-11-18",
+      "dernier": "2026-12-10",
       "synopsis": "Lorsque l’apocalypse a éclaté, Jaehwan a été convoqué par la « Tour des cauchemars ». Il décide alors d’atteindre le sommet de la tour en joignant ses forces avec ses compagnons afin d’arrêter la destruction de l’humanité. En plein combat au sein de la tour, une mystérieuse pierre apparaît devant eux : celle-ci offre à son utilisateur la possibilité de retourner dans le passé.",
-      "chapitre": 259,
+      "chapitre": 262,
       "infos": {
         "mu": {
           "id": 39426575272,
@@ -490,9 +490,9 @@ window.HUB = {
       "teams": [
         "Poséidon Scans"
       ],
-      "dernier": "2026-11-23",
+      "dernier": "2026-12-08",
       "synopsis": "Kim Woojin s’est retrouvé piégé dans le jeu de réalité virtuelle « Evil Tale ». Au plus profond du désespoir, alors même que son existence dans le monde réel avait été effacée, il tomba enfin sur une fenêtre de déconnexion et cliqua dessus… Mais au lieu de retourner à la réalité, il se retrouva dans Evil Tale, 50 ans dans le futur — un monde au bord de la destruction !",
-      "chapitre": 22,
+      "chapitre": 24,
       "infos": {
         "mu": {
           "id": 53797428245,
@@ -557,9 +557,9 @@ window.HUB = {
       "teams": [
         "Poséidon Scans"
       ],
-      "dernier": "2026-11-22",
+      "dernier": "2026-12-05",
       "synopsis": "Cinq ans après que le monde ait changé, le dernier boss est apparu. (Le dernier Boss du district terrien, la Reine de Givre, est apparu.) Le dernier Boss ! Si on réussi à la vaincre, nos vies reviendraient à la normale ! Les cinq joueurs les plus forts du monde entier, dont Seo Jun-Ho, surnommé Specter, ont finalement vaincu la Reine de Givre… mais ils sont tombés dans un profond sommeil. 25 ans ont passé.",
-      "chapitre": 235,
+      "chapitre": 237,
       "infos": {
         "mu": {
           "id": 14166418753,
@@ -646,9 +646,9 @@ window.HUB = {
         "PhénixScans",
         "Poséidon Scans"
       ],
-      "dernier": "2026-11-17",
+      "dernier": "2026-12-10",
       "synopsis": "Cheong Myeong, un maître épéiste inégalable du clan Hwasan, perd ses alliés et sa vie dans une bataille contre le chef suprême des démons, Cheon Ma. Mais quand il ouvre ses yeux, il se retrouve réincarné 100 ans plus tard dans le corps d’un enfant mendiant.",
-      "chapitre": 187,
+      "chapitre": 191,
       "infos": {
         "mu": {
           "id": 27507453126,
@@ -738,9 +738,9 @@ window.HUB = {
       "teams": [
         "Poséidon Scans"
       ],
-      "dernier": "2026-11-24",
+      "dernier": "2026-12-09",
       "synopsis": "Un roman intitulé « Les Trois façons de survivre dans un monde en ruine » (écrit par l'auteur anonyme tls123) a été écrit et publié pendant dix ans, et Kim Dokja est le seul lecteur à l'avoir lu jusqu'à la fin.",
-      "chapitre": 311,
+      "chapitre": 319,
       "url_fr": "https://poseidon-scans.net/serie/omniscient-readers-viewpoint",
       "infos": {
         "mu": {
@@ -986,9 +986,9 @@ window.HUB = {
       "teams": [
         "Ortega Scans"
       ],
-      "dernier": "2026-11-17",
+      "dernier": "2026-12-09",
       "synopsis": "Les professeurs se démènent pour envoyer Min Siyoon, le fils du président du groupe Illyu, dans une université prestigieuse ! Avec une prime d’un milliard de wons en jeu, la tâche n’est pas facile en raison du manque d’intérêt de Min Siyoon pour les études. Finalement, les professeurs commencent à mettre leur corps à contribution… « Siyoon, es-tu curieux… de savoir ce qu’il y a à en-dessous de cette culotte ? »",
-      "chapitre": 120,
+      "chapitre": 123,
       "infos": {
         "mu": {
           "id": 66216453981,
@@ -1063,9 +1063,9 @@ window.HUB = {
       "teams": [
         "Ortega Scans"
       ],
-      "dernier": "2026-11-14",
+      "dernier": "2026-12-10",
       "synopsis": "« L’onahole… a bougé ?! » Park Woojin, un étudiant en ingénierie, a acheté un onahole qui se synchronise avec les femmes qui l’entourent. Commençons par la déesse de notre école, Ahyoung… !",
-      "chapitre": 129,
+      "chapitre": 134,
       "infos": {
         "mu": {
           "id": 65464515534,
@@ -1300,9 +1300,9 @@ window.HUB = {
       "teams": [
         "Ortega Scans"
       ],
-      "dernier": "2026-11-23",
+      "dernier": "2026-12-10",
       "synopsis": "Junhyeon découvre que ses collègues ont pris l’habitude de parier dans son dos. Déterminé à ne pas se laisser faire, il commence à riposter avec humour à leurs plaisanteries incessantes au bureau.",
-      "chapitre": 57,
+      "chapitre": 59,
       "infos": {
         "mu": {
           "id": 67933409677,
@@ -1380,9 +1380,9 @@ window.HUB = {
       "teams": [
         "Ortega Scans"
       ],
-      "dernier": "2026-11-24",
+      "dernier": "2026-12-09",
       "synopsis": "Même dans une entreprise de jeux vidéo où les heures supplémentaires sont légion, nos sentiments ne peuvent être réprimés ! Voici l’histoire d’un bureau rempli de jeunes qui ne veulent pas choisir entre le travail et l’amour. C’est ainsi que de nombreux secrets vont commencer à se dévoiler dans cette vie de bureau !",
-      "chapitre": 41,
+      "chapitre": 43,
       "infos": {
         "mu": {
           "id": 16500730403,
@@ -1505,8 +1505,8 @@ window.HUB = {
         "Poséidon Scans"
       ],
       "synopsis": "« Serait-ce les cieux qui m'envoient en mission ? Ou bien serait-ce une punition divine ? » Junghyeok Baek, le démon suprême du Murim, se réincarne dans le corps de Roman Dimitri, le fils abruti d'un baron. Doté de ses connaissances en arts martiaux, il devra s'adapter à ce nouveau monde médiéval où vivent chevaliers et mages. Face à ce nouveau système de mana et à cette nouvelle vie, une seule voie s'ouvre à lui : celle de la suprématie.",
-      "chapitre": 210,
-      "dernier": "2026-11-18",
+      "chapitre": 218,
+      "dernier": "2026-12-10",
       "infos": {
         "mu": {
           "id": 36005686209,
@@ -2200,9 +2200,9 @@ window.HUB = {
       "teams": [
         "Ortega Scans"
       ],
-      "dernier": "2026-11-12",
+      "dernier": "2026-12-10",
       "synopsis": "Cheolsu était un investisseur en cryptomonnaies qui avait touché le fond. Ne lui restait plus que le désespoir, mais une rencontre décisive avec une femme a bouleversé toute sa vie. Cependant, plus ils amassaient de richesses, plus ils se rapprochaient d’un choix dont aucun d’eux ne pourrait revenir en arrière…",
-      "chapitre": 20,
+      "chapitre": 23,
       "infos": {
         "mu": {
           "id": 69024148663,
@@ -2269,9 +2269,9 @@ window.HUB = {
       "teams": [
         "Ortega Scans"
       ],
-      "dernier": "2026-11-17",
+      "dernier": "2026-12-07",
       "synopsis": "« Acceptez-vous que vos données personnelles soient collectées afin de vous trouver le partenaire idéal ? » Nous vivons dans un monde où même les rencontres amoureuses sont gérées par l’IA ! Pour se rapprocher de la fille qui lui plaît, il installe l’application « S-Matching », même s’il n’y trouve pas vraiment d’intérêt. « Votre partenaire idéal a été trouvé.",
-      "chapitre": 26,
+      "chapitre": 29,
       "infos": {
         "mu": {
           "id": 14322844669,
@@ -2409,6 +2409,24 @@ window.HUB = {
         "chapitres_vo": 122,
         "liees": []
       }
+    },
+    {
+      "title": "The Wicked Shaman",
+      "team": "Ortega Scans",
+      "type": "Pornhwa",
+      "status": "En cours",
+      "roles": [
+        "CH"
+      ],
+      "url": "https://ortegascans.fr/serie/the-wicked-shaman",
+      "cover": "covers/wicked-shaman.webp",
+      "periode": "actuel",
+      "teams": [
+        "Ortega Scans"
+      ],
+      "dernier": "2026-12-10",
+      "synopsis": "« Seigneur Bodhisattva, remplis-moi encore de tes \"bénédictions\" aujourd'hui ♥ » Wi Geumhyuk est un mystérieux chaman vers qui se tournent des femmes aux désirs inavoués. Celles qui ont goûté à son « gut » ne peuvent plus l'oublier et sombrent peu à peu dans la débauche…",
+      "chapitre": 6
     },
     {
       "title": "But You're the Same Age as My Daughter",
@@ -6187,7 +6205,7 @@ window.HUB = {
     }
   ],
   "STATS": {
-    "maj": "2026-11-24",
+    "maj": "2026-12-10",
     "source": "Dates de modification des fichiers : Drive (dossier de ton rôle), dossiers locaux, archives. Format : date|série|rôle|n° du chapitre[|b = copie en bloc, sans date fiable].",
     "evenements": [
       "2023-05-17T17:09|Heavenly Grand Archive's Young Master|ED|6",
@@ -7311,7 +7329,60 @@ window.HUB = {
       "2026-11-23T23:53|Milf Hunting In Another World|CH|143",
       "2026-11-23T23:53|Performance (Sex) Report|CH|57",
       "2026-11-24T00:00|Love Quest|TL|41",
-      "2026-11-24T11:13|Omniscient Reader's Viewpoint|TL|311"
+      "2026-11-24T11:13|Omniscient Reader's Viewpoint|TL|311",
+      "2026-11-24T14:17|The World After The End|TL|260",
+      "2026-11-24T16:22|Omniscient Reader's Viewpoint|TL|312",
+      "2026-11-24T23:34|Wireless Onahole|CH|130",
+      "2026-11-25T00:10|Wireless Onahole|CH|131",
+      "2026-11-25T13:43|Omniscient Reader's Viewpoint|TL|313",
+      "2026-11-26T22:04|Return of the Mount Hua Sect|CH|188",
+      "2026-11-26T22:21|Omniscient Reader's Viewpoint|TL|314",
+      "2026-11-26T23:36|Omniscient Reader's Viewpoint|TL|315",
+      "2026-11-27T12:07|Return of the Mount Hua Sect|CH|189",
+      "2026-11-27T14:59|Wireless Onahole|CH|132",
+      "2026-11-27T16:08|Omniscient Reader's Viewpoint|TL|316",
+      "2026-11-27T17:30|Omniscient Reader's Viewpoint|TL|317",
+      "2026-11-27T20:56|Performance (Sex) Report|CH|58",
+      "2026-11-28T01:34|Only I Have an EX-Grade Summon|TL|48",
+      "2026-11-28T01:59|Return of The Frozen Player|TL|236",
+      "2026-11-28T11:41|The Heavenly Demon Can't Live a Normal Life|TL|213",
+      "2026-11-28T11:55|The Heavenly Demon Can't Live a Normal Life|TL|214",
+      "2026-11-28T12:29|The Heavenly Demon Can't Live a Normal Life|TL|215",
+      "2026-11-28T12:46|The Heavenly Demon Can't Live a Normal Life|TL|216",
+      "2026-11-28T22:04|Teacher's Efforts|CH|121",
+      "2026-11-30T16:16|The Academy Genius Tamer|TL|61",
+      "2026-12-01T09:03|Logging Out Is Too Hard|TL|23",
+      "2026-12-01T20:01|Omniscient Reader's Viewpoint|TL|318",
+      "2026-12-01T22:40|The Academy Genius Tamer|TL|62",
+      "2026-12-02T13:40|The Academy Genius Tamer|TL|63",
+      "2026-12-02T16:12|The World After The End|TL|261",
+      "2026-12-03T15:01|The Heavenly Demon Can't Live a Normal Life|TL|217",
+      "2026-12-03T18:40|Capitalist Harem|CH|22",
+      "2026-12-03T18:58|Love Quest|TL|42",
+      "2026-12-03T21:12|Teacher's Efforts|CH|122",
+      "2026-12-03T22:13|Return of the Mount Hua Sect|CH|190",
+      "2026-12-03T22:31|Only I Have an EX-Grade Summon|TL|49",
+      "2026-12-05T01:52|Return of The Frozen Player|TL|237",
+      "2026-12-07T22:23|Heart-Pounding S-Matching|CH|29",
+      "2026-12-08T01:07|Logging Out Is Too Hard|TL|24",
+      "2026-12-09T00:25|Omniscient Reader's Viewpoint|TL|319",
+      "2026-12-09T20:37|Love Quest|TL|43",
+      "2026-12-09T23:45|Teacher's Efforts|CH|123",
+      "2026-12-10T00:09|Wireless Onahole|CH|133",
+      "2026-12-10T00:47|Wireless Onahole|CH|134",
+      "2026-12-10T00:51|Performance (Sex) Report|CH|59",
+      "2026-12-10T01:36|The World After The End|TL|262",
+      "2026-12-10T02:07|The Heavenly Demon Can't Live a Normal Life|TL|218",
+      "2026-12-10T02:28|Return of the Mount Hua Sect|CH|191",
+      "2026-12-10T13:49|Capitalist Harem|CH|23",
+      "2026-12-10T15:11|The Wicked Shaman|CH|1",
+      "2026-12-10T15:24|The Wicked Shaman|CH|2",
+      "2026-12-10T15:59|The Wicked Shaman|CH|3",
+      "2026-12-10T16:37|The Wicked Shaman|CH|4",
+      "2026-12-10T16:46|The Wicked Shaman|CH|5",
+      "2026-12-10T19:35|The Wicked Shaman|CH|6",
+      "2026-12-10T20:50|Only I Have an EX-Grade Summon|TL|50",
+      "2026-12-10T21:40|The Academy Genius Tamer|TL|64"
     ]
   }
 };
