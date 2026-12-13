@@ -4247,15 +4247,18 @@ window.HUB = {
     },
     {
       "title": "Reaper of the Drifting Moon",
-      "team": "PhénixScans",
+      "team": "Poséidon Scans",
       "type": "Manhwa",
       "status": "Terminées",
-      "roles": [],
-      "url": "https://asurascans.com/comics/reaper-of-the-drifting-moon-7ba78ec7",
+      "roles": [
+        "TL"
+      ],
+      "url": "https://poseidon-scans.net/serie/reaper-of-the-drifting-moon",
       "cover": "covers/reaper-of-drifting-moon.webp",
       "periode": "historique",
       "teams": [
-        "PhénixScans"
+        "PhénixScans",
+        "Poséidon Scans"
       ],
       "synopsis": "Il est au plus profond du Jianghu. Gardez les yeux bien ouverts, si vous ne souhaitez pas être emporté dans les abysses. Séquestré, affamé, empoisonné, roué de coups, forcé de tuer pour quelques miettes… Depuis qu’il a été kidnappé à l’âge de 7 ans, Pyo Wol vit en enfer. Mais qu’attendent de lui ses ravisseurs ? Qu’il meure ? Qu’il les supplie ?",
       "infos": {
@@ -4340,7 +4343,9 @@ window.HUB = {
           }
         ]
       },
-      "url_fr": "https://poseidon-scans.net/serie/reaper-of-the-drifting-moon"
+      "url_fr": "https://poseidon-scans.net/serie/reaper-of-the-drifting-moon",
+      "chapitre": 106,
+      "dernier": "2025-10-01"
     },
     {
       "title": "I'm Not That Kind of Talent",
