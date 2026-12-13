@@ -1585,6 +1585,24 @@ window.HUB = {
       "url_fr": "https://poseidon-scans.net/serie/the-heavenly-demon-cant-live-a-normal-life"
     },
     {
+      "title": "The Former Pastor's Otherworldly Life",
+      "team": "Poséidon Scans",
+      "type": "Manhwa",
+      "status": "En cours",
+      "roles": [
+        "TL"
+      ],
+      "url": "https://poseidon-scans.net/serie/the-former-pastors-otherworldly-life",
+      "cover": "covers/former-pastor.webp",
+      "periode": "actuel",
+      "teams": [
+        "Poséidon Scans"
+      ],
+      "dernier": "2026-12-13",
+      "synopsis": "Kim Gwang-oh, pasteur vedette d'une grande église de Gangnam, avait tout pour lui… jusqu'à ce qu'un camion le percute et qu'il se réincarne dans un autre monde, où il se retrouve vite poursuivi par des fantômes. Sans Dieu pour le protéger dans cette réalité inconnue, le pasteur Kim décide de se consacrer à Solterra, l'unique dieu de ce nouveau monde. « Gloire au soleil ! » Ainsi commence l'histoire de survie, douteuse mais pieuse, d'un ancien pasteur dans un autre monde.",
+      "chapitre": 3
+    },
+    {
       "title": "A Villain's Will to Survive",
       "team": "Poséidon Scans",
       "type": "Manhwa",
@@ -6220,7 +6238,7 @@ window.HUB = {
     }
   ],
   "STATS": {
-    "maj": "2026-12-12",
+    "maj": "2026-12-13",
     "source": "Dates de modification des fichiers : Drive (dossier de ton rôle), dossiers locaux, archives. Format : date|série|rôle|n° du chapitre[|b = copie en bloc, sans date fiable].",
     "evenements": [
       "2023-05-17T17:09|Heavenly Grand Archive's Young Master|ED|6",
@@ -7421,7 +7439,10 @@ window.HUB = {
       "2026-12-12T21:59|The Academy Genius Tamer|TL|80",
       "2026-12-12T22:06|The Academy Genius Tamer|TL|81",
       "2026-12-12T22:29|The Academy Genius Tamer|TL|83",
-      "2026-12-12T22:59|The Academy Genius Tamer|TL|82"
+      "2026-12-12T22:59|The Academy Genius Tamer|TL|82",
+      "2026-12-13T16:38|The Former Pastor's Otherworldly Life|TL|1",
+      "2026-12-13T18:32|The Former Pastor's Otherworldly Life|TL|2",
+      "2026-12-13T19:11|The Former Pastor's Otherworldly Life|TL|3"
     ]
   }
 };
