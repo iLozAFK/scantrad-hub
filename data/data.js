@@ -79,9 +79,9 @@ window.HUB = {
       "teams": [
         "Poséidon Scans"
       ],
-      "dernier": "2026-12-10",
+      "dernier": "2026-12-12",
       "synopsis": "« Une fenêtre du système… ? Qu’est-ce qui se passe ici…» [Synchroniser l’histoire du point de vue de Han Siha] Je suis devenu Han Siha, un petit méchant dans le roman fantastique sombre que j’ai aimé une fois. Pourquoi ça devait être Han Siha ?! Il n’a aucun talent pour la magie et se fait tuer par les protagonistes au début de l’histoire ! Je dois survivre, quoi qu’il arrive !",
-      "chapitre": 64,
+      "chapitre": 83,
       "infos": {
         "mu": {
           "id": 50699844874,
@@ -557,9 +557,9 @@ window.HUB = {
       "teams": [
         "Poséidon Scans"
       ],
-      "dernier": "2026-12-05",
+      "dernier": "2026-12-12",
       "synopsis": "Cinq ans après que le monde ait changé, le dernier boss est apparu. (Le dernier Boss du district terrien, la Reine de Givre, est apparu.) Le dernier Boss ! Si on réussi à la vaincre, nos vies reviendraient à la normale ! Les cinq joueurs les plus forts du monde entier, dont Seo Jun-Ho, surnommé Specter, ont finalement vaincu la Reine de Givre… mais ils sont tombés dans un profond sommeil. 25 ans ont passé.",
-      "chapitre": 237,
+      "chapitre": 238,
       "infos": {
         "mu": {
           "id": 14166418753,
@@ -2424,9 +2424,9 @@ window.HUB = {
       "teams": [
         "Ortega Scans"
       ],
-      "dernier": "2026-12-10",
+      "dernier": "2026-12-11",
       "synopsis": "« Seigneur Bodhisattva, remplis-moi encore de tes \"bénédictions\" aujourd'hui ♥ » Wi Geumhyuk est un mystérieux chaman vers qui se tournent des femmes aux désirs inavoués. Celles qui ont goûté à son « gut » ne peuvent plus l'oublier et sombrent peu à peu dans la débauche…",
-      "chapitre": 6
+      "chapitre": 10
     },
     {
       "title": "But You're the Same Age as My Daughter",
@@ -6215,7 +6215,7 @@ window.HUB = {
     }
   ],
   "STATS": {
-    "maj": "2026-12-10",
+    "maj": "2026-12-12",
     "source": "Dates de modification des fichiers : Drive (dossier de ton rôle), dossiers locaux, archives. Format : date|série|rôle|n° du chapitre[|b = copie en bloc, sans date fiable].",
     "evenements": [
       "2023-05-17T17:09|Heavenly Grand Archive's Young Master|ED|6",
@@ -7392,7 +7392,31 @@ window.HUB = {
       "2026-12-10T16:46|The Wicked Shaman|CH|5",
       "2026-12-10T19:35|The Wicked Shaman|CH|6",
       "2026-12-10T20:50|Only I Have an EX-Grade Summon|TL|50",
-      "2026-12-10T21:40|The Academy Genius Tamer|TL|64"
+      "2026-12-10T21:40|The Academy Genius Tamer|TL|64",
+      "2026-12-11T13:05|The Wicked Shaman|CH|7",
+      "2026-12-11T15:49|The Wicked Shaman|CH|8",
+      "2026-12-11T16:10|The Wicked Shaman|CH|9",
+      "2026-12-11T16:39|The Wicked Shaman|CH|10",
+      "2026-12-11T22:09|The Academy Genius Tamer|TL|65",
+      "2026-12-11T22:19|The Academy Genius Tamer|TL|66",
+      "2026-12-11T22:28|The Academy Genius Tamer|TL|67",
+      "2026-12-11T23:09|The Academy Genius Tamer|TL|68",
+      "2026-12-11T23:15|The Academy Genius Tamer|TL|69",
+      "2026-12-11T23:25|The Academy Genius Tamer|TL|70",
+      "2026-12-11T23:32|The Academy Genius Tamer|TL|71",
+      "2026-12-12T00:17|Return of The Frozen Player|TL|238",
+      "2026-12-12T18:27|The Academy Genius Tamer|TL|72",
+      "2026-12-12T18:39|The Academy Genius Tamer|TL|73",
+      "2026-12-12T18:45|The Academy Genius Tamer|TL|74",
+      "2026-12-12T19:02|The Academy Genius Tamer|TL|75",
+      "2026-12-12T19:11|The Academy Genius Tamer|TL|76",
+      "2026-12-12T19:24|The Academy Genius Tamer|TL|77",
+      "2026-12-12T19:36|The Academy Genius Tamer|TL|78",
+      "2026-12-12T21:38|The Academy Genius Tamer|TL|79",
+      "2026-12-12T21:59|The Academy Genius Tamer|TL|80",
+      "2026-12-12T22:06|The Academy Genius Tamer|TL|81",
+      "2026-12-12T22:29|The Academy Genius Tamer|TL|83",
+      "2026-12-12T22:59|The Academy Genius Tamer|TL|82"
     ]
   }
 };
