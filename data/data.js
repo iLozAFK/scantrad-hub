@@ -6226,6 +6226,14 @@ window.HUB = {
         "jours": [
           "Dimanche"
         ]
+      },
+      {
+        "title": "Get Out!",
+        "platform": "Toptoon",
+        "jours": [],
+        "detail": "salon Ortega",
+        "cover": "",
+        "ref": "get-out"
       }
     ],
     "note": "Les heures affichées sont en heure de Paris (elles suivent l'heure d'été et d'hiver). Le bot, lui, est réglé sur l'heure de Corée : 22h01 pour Kakao Page, 23h01 pour Naver, toutes les 10 min pour Toptoon. Les jours de sortie sont ceux de Corée ; avec le décalage, ils tombent le même jour à Paris."
