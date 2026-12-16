@@ -6230,7 +6230,9 @@ window.HUB = {
       {
         "title": "Gear that’s Way Too Good",
         "platform": "Toptoon",
-        "jours": [],
+        "jours": [
+          "Mardi"
+        ],
         "detail": "salon Ortega",
         "cover": "",
         "ref": "gear-thats-way-too-good"
