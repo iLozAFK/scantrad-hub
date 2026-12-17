@@ -6230,7 +6230,9 @@ window.HUB = {
       {
         "title": "Leveling With The Gods",
         "platform": "KakaoPage",
-        "jours": [],
+        "jours": [
+          "Dimanche"
+        ],
         "detail": "",
         "cover": "",
         "ref": "leveling-with-the-gods",
