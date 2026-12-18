@@ -6066,7 +6066,8 @@ window.HUB = {
         "cover": "covers/return-of-the-mount-hua-sect.webp",
         "jours": [
           "Mardi"
-        ]
+        ],
+        "pause": true
       },
       {
         "title": "The World After the Fall",
