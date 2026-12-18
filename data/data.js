@@ -6046,7 +6046,8 @@ window.HUB = {
         "cover": "covers/only-i-have-an-ex-grade-summon.webp",
         "jours": [
           "Jeudi"
-        ]
+        ],
+        "pause": true
       },
       {
         "title": "The Frozen Player Returns",
