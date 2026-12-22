@@ -6239,6 +6239,14 @@ window.HUB = {
         "cover": "",
         "ref": "leveling-with-the-gods",
         "heure": "22h01"
+      },
+      {
+        "title": "My Ideal Type is My Friend’s Mom",
+        "platform": "Toptoon",
+        "jours": [],
+        "detail": "salon Ortega",
+        "cover": "",
+        "ref": "my-ideal-type-is-my-friends-mom"
       }
     ],
     "note": "Les heures affichées sont en heure de Paris (elles suivent l'heure d'été et d'hiver). Le bot, lui, est réglé sur l'heure de Corée : 22h01 pour Kakao Page, 23h01 pour Naver, toutes les 10 min pour Toptoon. Les jours de sortie sont ceux de Corée ; avec le décalage, ils tombent le même jour à Paris."
