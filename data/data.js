@@ -6243,7 +6243,9 @@ window.HUB = {
       {
         "title": "My Ideal Type is My Friend’s Mom",
         "platform": "Toptoon",
-        "jours": [],
+        "jours": [
+          "Vendredi"
+        ],
         "detail": "salon Ortega",
         "cover": "",
         "ref": "my-ideal-type-is-my-friends-mom"
