@@ -6259,6 +6259,15 @@ window.HUB = {
         "detail": "salon Ortega",
         "cover": "",
         "ref": "the-milfs-in-the-complex"
+      },
+      {
+        "title": "Reaper of the Drifting Moon",
+        "platform": "KakaoPage",
+        "jours": [],
+        "detail": "",
+        "cover": "",
+        "ref": "reaper-of-the-drifting-moon",
+        "heure": "22h01"
       }
     ],
     "note": "Les heures affichées sont en heure de Paris (elles suivent l'heure d'été et d'hiver). Le bot, lui, est réglé sur l'heure de Corée : 22h01 pour Kakao Page, 23h01 pour Naver, toutes les 10 min pour Toptoon. Les jours de sortie sont ceux de Corée ; avec le décalage, ils tombent le même jour à Paris."
