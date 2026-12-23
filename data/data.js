@@ -6263,7 +6263,9 @@ window.HUB = {
       {
         "title": "Reaper of the Drifting Moon",
         "platform": "KakaoPage",
-        "jours": [],
+        "jours": [
+          "Mercredi"
+        ],
         "detail": "",
         "cover": "",
         "ref": "reaper-of-the-drifting-moon",
